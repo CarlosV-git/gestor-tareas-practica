@@ -9,18 +9,77 @@ import java.util.Scanner;
 public class Main {
 
     private static final Scanner scanner = new Scanner(System.in);
-
+        private static final String[] tareas = new String[10];
+        private static int cantidad = 0;
     public static void main(String[] args) {
-        System.out.println("=== Gestor de tareas ===");
+        //String[] tareas = new String[10];
+        //int cantidad = 0;
+        int opcion;
+        do {
+            mostrarMenu();
+            /*
+            * System.out.println();
+            * System.out.println("=== Gestor de Tareas ===");
+            * System.out.println("1. Agregar tarea");
+            * System.out.println("2. Listar tareas");
+            * System.out.println("0. Salir");
+            */
+            opcion = leerEntero("Elige una opcion ");
+            switch (opcion) {
+                case 1:
+                    agregarTarea();
+                    /*
+                    * tareas[cantidad] = leerTexto("Titulo: ");
+                    * cantidad++;
+                    */
+                    break;
+                case 2:
+                    listarTareas();
+                    /*
+                    * for (int i = 0; i < cantidad; i++) {
+                    *     System.out.println((i + 1) + "." + tareas[i]);
+                    * }
+                    */
+                    break;
+                case 0:
+                    System.out.println("¡Hasta luego!");
+                    break;
+                default:
+                    System.out.println("Opcion Invalida");
+            }
+        } while (opcion != 0);
+    }
+
+    private static void mostrarMenu() {
+        System.out.println();
+        System.out.println("=== Gestor de Tareas ===");
         System.out.println("1. Agregar tarea");
         System.out.println("2. Listar tareas");
         System.out.println("0. Salir");
-
-        // EJERCICIO 1: repetir el menú con un do-while y resolver cada opción con un switch
-        int opcion = leerEntero("Elegí una opción: ");
-        System.out.println("Elegiste la opción " + opcion);
     }
-
+    private static void agregarTarea() {
+        String titulo = leerTexto("Titulo: ");
+        agregarTarea(titulo);
+    }
+    private static void agregarTarea(String titulo) {
+        if (cantidad == tareas.length) {
+            System.out.println("No entran mas tareas");
+        } else if (titulo.isEmpty()) {
+            System.out.println("El titulo no puede estar vacio");
+        } else {
+            tareas[cantidad] = titulo;
+            cantidad++;
+            System.out.println("Tarea agregada");
+        }
+    }
+    private static void listarTareas() {
+        if (cantidad == 0) {
+            System.out.println("No hay tareas");
+        }
+        for (int i = 0; i < cantidad; i++) {
+            System.out.println((i + 1 ) + "." + tareas[i]);
+        }
+    }
     // ------------------------------------------------------------------
     // Métodos de ayuda para leer de la consola: ya están listos, usalos.
     // ------------------------------------------------------------------
