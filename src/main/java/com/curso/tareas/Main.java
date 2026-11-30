@@ -17,6 +17,17 @@ import java.util.Scanner;
  */
 public class Main {
 
+    private static final String MENU = """
+
+        === Gestor de tareas ===
+        1. Agregar tarea
+        2. Listar tareas
+        3. Completar tarea
+        4. Eliminar tarea
+        5. Buscar tareas
+        6. Ver pendientes
+        0. Salir""";
+        
     private static final Scanner scanner = new Scanner(System.in);
         /*
         * private static final String[] tareas = new String[10];
@@ -31,7 +42,8 @@ public class Main {
         //int cantidad = 0;
         int opcion;
         do {
-            mostrarMenu();
+            /*mostrarMenu();*/
+            System.out.println(MENU);
             /*
             * System.out.println();
             * System.out.println("=== Gestor de Tareas ===");
@@ -42,58 +54,75 @@ public class Main {
             opcion = leerEntero("Elige una opcion ");
             try {
                 switch (opcion) {
-                    case 1:
-                        agregarTarea();
-                        /*
-                         * tareas[cantidad] = leerTexto("Titulo: ");
-                         * cantidad++;
-                         */
-                        break;
-                    case 2:
-                        listarTareas();
-                        /*
-                         * for (int i = 0; i < cantidad; i++) {
-                         *     System.out.println((i + 1) + "." + tareas[i]);
-                         * }
-                         */
-                        break;
-                    case 3:
-                        completarTarea();
-                        break;
-                    case 4:
-                        eliminarTarea();
-                        break;
-                    case 5:
-                        buscarTareas();
-                        break;
-                    case 0:
-                        System.out.println("¡Hasta luego!");
-                        break;
-                    default:
-                        System.out.println("Opcion Invalida");
+                    /*case 1: */
+                    case 1 -> agregarTarea();
+                    /*
+                     * tareas[cantidad] = leerTexto("Titulo: ");
+                     * cantidad++;
+                     */
+                    /*break;*/
+                    /*case 2:*/
+                    case 2 -> listarTareas();
+                    /*
+                     * for (int i = 0; i < cantidad; i++) {
+                     *     System.out.println((i + 1) + "." + tareas[i]);
+                     * }
+                     */
+                    /*break;*/
+                    /*case 3:*/
+                    case 3 -> completarTarea();
+                    /*break;*/
+                    /*case 4:*/
+                    case 4 -> eliminarTarea();
+                    /*break;*/
+                    /*case 5:*/
+                    case 5 -> buscarTareas();
+                    /*break;*/
+                    case 6 -> mostrar(service.pendientes());
+
+                    /*case 0:*/
+                    case 0 -> System.out.println("¡Hasta luego!");
+                    /*break;*/
+                    /*default:*/
+                    default -> System.out.println("Opcion Invalida");
                 }
-            } catch (IllegalArgumentException | TareaNoEncontradaException e) {
-                System.out.println(e.getMessage());
+            /*} catch (IllegalArgumentException | TareaNoEncontradaException e) {
+                System.out.println(e.getMessage());*/
+            } catch (RuntimeException e) {
+                mostrarError(e);
             }
         } while (opcion != 0);
     }
 
 
-    private static void mostrarMenu() {
-        System.out.println();
-        System.out.println("=== Gestor de Tareas ===");
-        System.out.println("1. Agregar tarea");
-        System.out.println("2. Listar tareas");
-        System.out.println("3. Competa tarea");
-        System.out.println("4. Eliminar tarea");
-        System.out.println("5. Buscar tareas");
-        System.out.println("0. Salir");
+    /*private static void mostrarMenu() {
+    *    System.out.println();
+    *    System.out.println("=== Gestor de Tareas ===");
+    *    System.out.println("1. Agregar tarea");
+    *    System.out.println("2. Listar tareas");
+    *    System.out.println("3. Completa tarea");
+    *    System.out.println("4. Eliminar tarea");
+    *    System.out.println("5. Buscar tareas");
+    *    System.out.println("6. Ver Pendientes");
+    *    System.out.println("0. Salir");
+    *}
+    */
+    private static void mostrarError(RuntimeException e) {
+        if (e instanceof TareaNoEncontradaException noEncontrada) {
+            System.out.println("No existe la tarea " + noEncontrada.getId() + ". Revisá la lista con la opción 2.");
+        } else if (e instanceof IllegalArgumentException) {
+            System.out.println(e.getMessage());
+        } else {
+            throw e;
+        }
     }
+
     private static void agregarTarea() {
         /* String titulo = leerTexto("Titulo: "); */
         /* agregarTarea(titulo); */
-        Tarea tarea = service.crear(leerTexto("Título: "));
-        System.out.println("Tarea agregada con id " + tarea.getId());
+        var tarea = service.crear(leerTexto("Título: "));
+        /*Tarea tarea = service.crear(leerTexto("Título: "));*/
+        System.out.println("Tarea agregada con id " + tarea.id());
     }
     /*
     * private static void agregarTarea(String titulo) {
