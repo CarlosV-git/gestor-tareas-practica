@@ -21,12 +21,29 @@ public class TareaController {
     public TareaController(TareaService service) {
         this.service = service;
     }
+    /* Listar las tareas */
     @GetMapping
     public List<Tarea> listar() {
         return service.listar();
     }
+    /* Crear Tarea */
     @PostMapping
     public Tarea crear(@RequestBody Tarea tarea) {
         return service.crear(tarea.titulo());
+    }
+    /* Buscar tarea x ID */
+    @GetMapping("/{id}")
+    public Tarea buscarPorId(@PathVariable Long id) {
+        return service.buscarPorId(id);
+    }
+    /* Completar Tarea */
+    @PutMapping("/{id}/completar")
+    public Tarea completar(@PathVariable Long id) {
+        return service.completar(id);
+    }
+    /* Borrar Tarea */
+    @DeleteMapping("/{id}")
+    public void eliminar(@PathVariable Long id) {
+        service.eliminar(id);
     }
 }
